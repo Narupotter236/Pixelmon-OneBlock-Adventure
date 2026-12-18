@@ -1,5 +1,6 @@
 package br.com.pixelmononeblock;
 
+import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
@@ -17,7 +18,14 @@ public class PixelmonOneBlockAdventure {
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
+
         event.getModLog().info("Pixelmon OneBlock Adventure iniciado!");
+
+        if (Loader.isModLoaded("pixelmon")) {
+            event.getModLog().info("Pixelmon detectado!");
+        } else {
+            event.getModLog().warn("Pixelmon nao foi detectado!");
+        }
     }
 
     @Mod.EventHandler
