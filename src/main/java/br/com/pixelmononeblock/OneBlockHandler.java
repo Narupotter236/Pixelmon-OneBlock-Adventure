@@ -4,6 +4,8 @@ import net.minecraft.block.Block;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -28,12 +30,35 @@ public class OneBlockHandler {
         event.setCanceled(true);
 
         OneBlockData data = OneBlockData.get(world);
-
         data.addBreak();
 
-        Block generatedBlock = OneBlockPhases.getBlock(
-            data.getBreaks() - 1
-        );
+        int breaks = data.getBreaks();
+
+        if (breaks == 100) {
+            event.getPlayer().sendMessage(
+                new TextComponentString(
+                    TextFormatting.GREEN + "FASE 2: MINERACAO!"
+                )
+            );
+        }
+
+        if (breaks == 200) {
+            event.getPlayer().sendMessage(
+                new TextComponentString(
+                    TextFormatting.GOLD + "FASE 3: RIQUEZAS!"
+                )
+            );
+        }
+
+        if (breaks == 300) {
+            event.getPlayer().sendMessage(
+                new TextComponentString(
+                    TextFormatting.LIGHT_PURPLE + "FASE 4: PIXELMON!"
+                )
+            );
+        }
+
+        Block generatedBlock = OneBlockPhases.getBlock(breaks - 1);
 
         Item item = Item.getItemFromBlock(generatedBlock);
 
