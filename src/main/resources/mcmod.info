@@ -1,0 +1,16 @@
+[
+  {
+    "modid": "pixelmononeblock",
+    "name": "Pixelmon OneBlock Adventure",
+    "description": "Uma aventura OneBlock integrada ao Pixelmon.",
+    "version": "0.1.0",
+    "mcversion": "1.12.2",
+    "authorList": ["Pixelmon OneBlock Team"],
+    "credits": "Projeto independente",
+    "url": "",
+    "updateUrl": "",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": []
+  }
+]
