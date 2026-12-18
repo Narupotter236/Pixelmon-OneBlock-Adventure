@@ -7,34 +7,31 @@ public class OneBlockPhases {
 
     public static Block getBlock(int breaks) {
 
-        if (breaks < 10) {
-            return Blocks.STONE;
-        }
-
-        if (breaks < 20) {
-            return Blocks.DIRT;
-        }
-
-        if (breaks < 30) {
+        // FASE 1: INICIAL
+        if (breaks < 100) {
+            if (breaks % 3 == 0) return Blocks.STONE;
+            if (breaks % 3 == 1) return Blocks.DIRT;
             return Blocks.LOG;
         }
 
-        if (breaks < 40) {
-            return Blocks.SAND;
-        }
-
-        if (breaks < 50) {
-            return Blocks.COAL_ORE;
-        }
-
-        if (breaks < 60) {
-            return Blocks.IRON_ORE;
-        }
-
-        if (breaks < 70) {
+        // FASE 2: MINERACAO
+        if (breaks < 200) {
+            if (breaks % 3 == 0) return Blocks.COAL_ORE;
+            if (breaks % 3 == 1) return Blocks.IRON_ORE;
             return Blocks.GOLD_ORE;
         }
 
-        return Blocks.DIAMOND_ORE;
+        // FASE 3: RIQUEZAS
+        if (breaks < 300) {
+            if (breaks % 2 == 0) return Blocks.DIAMOND_ORE;
+            return Blocks.EMERALD_ORE;
+        }
+
+        // FASE 4: PIXELMON
+        if (breaks % 2 == 0) {
+            return Blocks.DIAMOND_ORE;
+        }
+
+        return Blocks.EMERALD_ORE;
     }
 }
