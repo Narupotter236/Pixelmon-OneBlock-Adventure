@@ -1,16 +1,16 @@
 buildscript {
     repositories {
-        mavenCentral()
         maven {
             url = "https://maven.minecraftforge.net/"
         }
+        mavenCentral()
     }
     dependencies {
-        classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT'
+        classpath 'net.minecraftforge.gradle:ForgeGradle:3.+'
     }
 }
 
-apply plugin: 'net.minecraftforge.gradle.forge'
+apply plugin: 'net.minecraftforge.gradle'
 
 version = "0.1.0"
 group = "br.com.pixelmononeblock"
@@ -18,19 +18,12 @@ archivesBaseName = "PixelmonOneBlockAdventure"
 
 sourceCompatibility = targetCompatibility = '1.8'
 
-compileJava {
-    sourceCompatibility = targetCompatibility = '1.8'
-    options.encoding = 'UTF-8'
-}
-
 minecraft {
-    version = "1.12.2-14.23.5.2860"
-    runDir = "run"
-    mappings = "stable_39"
+    mappings channel: 'stable', version: '39-1.12'
 }
 
-repositories {
-    mavenCentral()
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2860'
 }
 
 processResources {
@@ -49,3 +42,5 @@ processResources {
         exclude "mcmod.info"
     }
 }
+
+jar.finalizedBy('reobfJar')
