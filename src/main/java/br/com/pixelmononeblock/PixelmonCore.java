@@ -9,7 +9,6 @@ public class PixelmonCore extends Block {
         super(Material.ROCK);
 
         setRegistryName("pixelmon_core");
-        setUnlocalizedName("pixelmon_core");
         setHardness(2.0F);
         setResistance(10.0F);
         setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
