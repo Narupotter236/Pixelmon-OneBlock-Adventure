@@ -58,25 +58,10 @@ public class OneBlockHandler {
             );
         }
 
-        Block generatedBlock = OneBlockPhases.getBlock(breaks - 1);
-
-        Item item = Item.getItemFromBlock(generatedBlock);
-
-        if (item != null && item != Item.getItemFromBlock(
-            ModBlocks.PIXELMON_CORE
-        )) {
-
-            ItemStack stack = new ItemStack(item, 1);
-
-            EntityItem drop = new EntityItem(
-                world,
-                event.getPos().getX() + 0.5,
-                event.getPos().getY() + 0.5,
-                event.getPos().getZ() + 0.5,
-                stack
-            );
-
-            world.spawnEntity(drop);
-        }
+        OneBlockRewards.giveReward(
+            world,
+            event.getPos(),
+            breaks
+        );
     }
 }
