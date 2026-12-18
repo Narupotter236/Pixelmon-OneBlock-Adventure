@@ -10,24 +10,24 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Baixar projeto
+      - name: Checkout project
         uses: actions/checkout@v4
 
-      - name: Configurar Java 8
+      - name: Setup Java 8
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '8'
 
-      - name: Configurar Gradle 4.10.3
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '4.10.3'
 
-      - name: Compilar mod
+      - name: Build mod
         run: gradle build --no-daemon
 
-      - name: Guardar arquivo JAR
+      - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: PixelmonOneBlockAdventure
