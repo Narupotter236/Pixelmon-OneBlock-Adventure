@@ -1,15 +1,13 @@
 package br.com.pixelmononeblock;
 
-import net.minecraft.block.Block;
-import net.minecraft.entity.item.EntityItem;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.util.text.TextComponentString;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.gameevent.PlayerEvent;
 
 @Mod.EventBusSubscriber(modid = PixelmonOneBlockAdventure.MODID)
 public class OneBlockHandler {
@@ -51,11 +49,9 @@ public class OneBlockHandler {
         }
 
         if (breaks == 300) {
-            event.getPlayer().sendMessage(
-                new TextComponentString(
-                    TextFormatting.LIGHT_PURPLE + "FASE 4: PIXELMON!"
-                )
-            );
+            data.setMegaUnlocked(true);
+            event.getPlayer().sendMessage(new TextComponentString(TextFormatting.LIGHT_PURPLE + "FASE 4: PIXELMON! MEGA EVOLUCAO DESBLOQUEADA PARA TODOS!"));
+            unlockForAllPlayers(world);
         }
 
         OneBlockRewards.giveReward(
@@ -63,5 +59,58 @@ public class OneBlockHandler {
             event.getPos(),
             breaks
         );
+    }
+
+    @SubscribeEvent
+    public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
+
+        if (!(event.player instanceof EntityPlayerMP)) {
+            return;
+        }
+
+        EntityPlayerMP player = (EntityPlayerMP) event.player;
+        World world = player.getServerWorld();
+
+        if (world.provider.getDimension() != 0) {
+            return;
+        }
+
+        OneBlockData data = OneBlockData.get(world);
+
+        if (data.isMegaUnlocked()) {
+            unlockPlayer(player);
+        }
+    }
+
+    private static void unlockForAllPlayers(World world) {
+
+        if (world.getMinecraftServer() == null) {
+            return;
+        }
+
+        for (EntityPlayerMP player :
+            world.getMinecraftServer().getPlayerList().getPlayers()) {
+
+            unlockPlayer(player);
+        }
+    }
+
+    private static void unlockPlayer(EntityPlayerMP player) {
+
+        if (PixelmonIntegration.unlockMegaEvolution(player)) {
+            player.sendMessage(
+                new TextComponentString(
+                    TextFormatting.LIGHT_PURPLE +
+                    "Mega Evolucao desbloqueada! Seu Mega Ring esta pronto."
+                )
+            );
+        } else if (!PixelmonIntegration.isPixelmonLoaded()) {
+            player.sendMessage(
+                new TextComponentString(
+                    TextFormatting.RED +
+                    "Pixelmon nao foi detectado. O desbloqueio sera tentado novamente."
+                )
+            );
+        }
     }
 }

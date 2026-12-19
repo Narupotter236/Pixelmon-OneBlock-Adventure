@@ -6,6 +6,7 @@ import net.minecraft.world.storage.WorldSavedData;
 public class OneBlockData extends WorldSavedData {
 
     private int breaks = 0;
+    private boolean megaUnlocked = false;
 
     public OneBlockData() {
         super("pixelmon_oneblock_data");
@@ -24,11 +25,21 @@ public class OneBlockData extends WorldSavedData {
         markDirty();
     }
 
+    public boolean isMegaUnlocked() {
+        return megaUnlocked;
+    }
+
+    public void setMegaUnlocked(boolean unlocked) {
+        megaUnlocked = unlocked;
+        markDirty();
+    }
+
     @Override
     public void readFromNBT(
         net.minecraft.nbt.NBTTagCompound nbt
     ) {
         breaks = nbt.getInteger("breaks");
+        megaUnlocked = nbt.getBoolean("megaUnlocked");
     }
 
     @Override
@@ -36,6 +47,7 @@ public class OneBlockData extends WorldSavedData {
         net.minecraft.nbt.NBTTagCompound nbt
     ) {
         nbt.setInteger("breaks", breaks);
+        nbt.setBoolean("megaUnlocked", megaUnlocked);
         return nbt;
     }
 
