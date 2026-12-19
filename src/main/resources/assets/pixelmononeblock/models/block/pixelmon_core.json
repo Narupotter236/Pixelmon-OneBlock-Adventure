@@ -1,6 +1,3 @@
 {
-  "parent": "block/cube_all",
-  "textures": {
-    "all": "pixelmononeblock:blocks/pixelmon_core"
-  }
+  "parent": "pixelmononeblock:block/oneblock_stone"
 }

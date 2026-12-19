@@ -1,7 +1,28 @@
 {
   "variants": {
-    "": {
-      "model": "pixelmononeblock:block/pixelmon_core"
+    "visual=0": {
+      "model": "pixelmononeblock:block/oneblock_stone"
+    },
+    "visual=1": {
+      "model": "pixelmononeblock:block/oneblock_dirt"
+    },
+    "visual=2": {
+      "model": "pixelmononeblock:block/oneblock_log_coal"
+    },
+    "visual=3": {
+      "model": "pixelmononeblock:block/oneblock_coal_ore"
+    },
+    "visual=4": {
+      "model": "pixelmononeblock:block/oneblock_iron_ore"
+    },
+    "visual=5": {
+      "model": "pixelmononeblock:block/oneblock_gold_ore"
+    },
+    "visual=6": {
+      "model": "pixelmononeblock:block/oneblock_diamond_ore"
+    },
+    "visual=7": {
+      "model": "pixelmononeblock:block/oneblock_emerald_ore"
     }
   }
 }

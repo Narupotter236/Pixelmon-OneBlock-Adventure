@@ -32,6 +32,15 @@ public class OneBlockHandler {
 
         int breaks = data.getBreaks();
 
+        world.setBlockState(
+            event.getPos(),
+            ModBlocks.PIXELMON_CORE.getDefaultState().withProperty(
+                PixelmonCore.VISUAL,
+                OneBlockVisuals.getVisual(breaks)
+            ),
+            3
+        );
+
         if (breaks == 100) {
             event.getPlayer().sendMessage(
                 new TextComponentString(
